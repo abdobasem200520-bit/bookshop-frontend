@@ -29,6 +29,25 @@ export class ConfirmEmail {
     return field().errors().length > 0 && (field().touched() || field().dirty());
   }
 
+  readonly resending = signal(false);
+
+  async resendCode() {
+    const email = sessionStorage.getItem('email') ?? '';
+    if (!email) {
+      toast.error('Go back to sign up again, the email is missing');
+      return;
+    }
+    this.resending.set(true);
+    try {
+      await this.authService.resendOtp({ email } as Pick<IUser, 'email'>);
+      toast.success('A new code was sent to your email');
+    } catch (error: any) {
+      toast.error(error?.error?.message ?? 'Cannot send a new code');
+    } finally {
+      this.resending.set(false);
+    }
+  }
+
   async onSubmit(event: Event) {
     event.preventDefault();
 
