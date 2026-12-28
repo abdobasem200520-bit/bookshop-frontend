@@ -1,8 +1,8 @@
 <div class="card h-100">
   <div style="height: 300px; position: relative;">
-    <img [src]="product().image" class="w-100 h-100" style="object-fit: cover;" alt="product image" />
+    <img [src]="product().image.url" class="w-100 h-100" style="object-fit: cover;" alt="product image" />
     <p class="badge  position-absolute" style="bottom: 0; right: 10px;">
-      {{ product().price | currency }}
+      {{ product().price | currency: 'EGP' : 'code' }}
     </p>
     <ng-content select="[category]" />
   </div>
