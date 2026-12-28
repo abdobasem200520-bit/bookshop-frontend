@@ -1,7 +1,7 @@
 import { Component, effect, input, output, signal } from '@angular/core';
 import { FormField, form, min, minLength, required } from '@angular/forms/signals';
 
-import { ProductModel } from '../../../models/product';
+import { IProductImage, ProductModel } from '../../../models/product';
 
 type ProductFormModel = Omit<ProductModel, 'image'>;
 
@@ -48,7 +48,8 @@ export class ProductForm {
         });
         this.imageFile.set(null);
         this.imageError.set('');
-        this.imagePreview.set(product.image?.url);
+        const image = product.image as IProductImage | string | undefined;
+        this.imagePreview.set(typeof image === "string" ? image : image?.url);
       }
     });
   }
