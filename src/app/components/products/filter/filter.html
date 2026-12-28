@@ -2,8 +2,14 @@
 <select id="category" class="form-control" [ngModel]="productService.category()"
   (ngModelChange)="onCategoryChange($event)">
   <option value="">All</option>
-  <option value="novels">Vovels</option>
+  <option value="novels">Novels</option>
   <option value="fantasy">Fantasy</option>
   <option value="self-development">Self-Development</option>
   <option value="programming">Programming</option>
+  <option value="books">Books</option>
+  <option value="electronics">Electronics</option>
+  <option value="clothes">Clothes</option>
+  <option value="sports">Sports</option>
+  <option value="home">Home</option>
+  <option value="toys">Toys</option>
 </select>
