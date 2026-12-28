@@ -1,0 +1,21 @@
+/* Global styles */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.6s;
+}
+ngb-pagination .pagination {
+  --bs-pagination-color: var(--bs-danger);
+  --bs-pagination-hover-color: var(--bs-danger);
+  --bs-pagination-focus-color: var(--bs-danger);
+  --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+  --bs-pagination-active-bg: var(--bs-danger);
+  --bs-pagination-active-border-color: var(--bs-danger);
+}
+.page-banner {
+  background-image: url('/backgroundpage.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.banner-small { height: 20vh; }

@@ -1,0 +1,32 @@
+footer {
+  background: #3B2F4A;
+  height: 370px;
+
+
+}
+
+.container {
+  padding-top: 120px;
+  border-bottom: 1px solid #FFFFFF33;
+}
+
+.navbar-nav {
+  .nav-item {
+    .nav-link {
+      color: white;
+
+      &.active {
+        color: #EAA451;
+        font-weight: bold;
+      }
+
+
+    }
+  }
+}
+
+.me {
+  border: none;
+  padding-top: 16px;
+   color: #fff;
+}

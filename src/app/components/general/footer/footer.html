@@ -1,0 +1,50 @@
+<footer class="footer p-3 text-center">
+  <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <div class="container">
+      <a class="navbar-brand" routerLink="/home"><img src="logo.png" alt=""></a>
+      <button class="navbar-toggler" type="button" (click)="isMenuOpen.set(!isMenuOpen())" aria-controls="navbarNav"
+        [attr.aria-expanded]="isMenuOpen()" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" [class.show]="isMenuOpen()" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/home" routerLinkActive="fw-bold  active"
+              [routerLinkActiveOptions]="{ exact: true }">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/about" routerLinkActive="fw-bold active"
+              [routerLinkActiveOptions]="{ exact: true }">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/products" routerLinkActive="fw-bold active"
+              [routerLinkActiveOptions]="{ exact: true }">Books</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/me" routerLinkActive="fw-bold active"
+              [routerLinkActiveOptions]="{ exact: true }">Profile</a>
+          </li>
+        </ul>
+
+      </div>
+
+      <div class="sochal d-flex gap-3">
+        <a href="https://www.facebook.com/share/1DvVuirHAu/"><img src="Social Icons.png" alt=""></a>
+        <a href="https://www.instagram.com/abdelrhmanbeasm?gwpx=djRiYzF5NXhweTBt"><img src="Social Icons (1).png"
+            alt=""></a>
+        <a href="https://www.linkedin.com/in/abdo-basem-048000427/"><img
+            src="data:image/png;base64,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"
+            alt="" width="25"></a>
+      </div>
+
+    </div>
+
+  </nav>
+
+  <div class="container me">
+
+    &lt;Developer&gt; Abdelrahman basem &lt; whit NTI @2062
+
+  </div>
+
+</footer>

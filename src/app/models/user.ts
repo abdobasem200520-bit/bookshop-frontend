@@ -1,0 +1,12 @@
+export interface IUser {
+  name: string;
+  email: string;
+  password: string;
+  role: string;
+  image?: string;
+  isDeleted: boolean;
+  confirmOTP: string;
+  resetToken: string;
+  createdAt: Date;
+  updatedAt: Date;
+}

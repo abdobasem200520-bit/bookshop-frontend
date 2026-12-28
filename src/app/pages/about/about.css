@@ -1,0 +1,46 @@
+.container-fluid {
+  background-image: url('/backgroundpage.png');
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+}
+
+
+.container {
+  margin: 120px;
+
+  .cart {
+    div {
+      width: 30%;
+      border-radius: 12px;
+
+      padding: 24px;
+      background-color: #22222233;
+
+      p {
+        margin: 24px;
+      }
+
+      span {
+        color: #D9176C;
+      }
+
+    }
+  }
+}
+
+
+.container {
+  .carts {
+    .cart {
+      width: 20%;
+      height: 167px;
+      padding: 16px;
+      overflow: hidden;
+      h3{
+        font-size: 21px;
+      }
+    }
+
+  }
+}

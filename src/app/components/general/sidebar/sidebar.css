@@ -1,0 +1,8 @@
+.sidebar-link {
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.sidebar-link:hover {
+  background-color: #EAA451;
+}

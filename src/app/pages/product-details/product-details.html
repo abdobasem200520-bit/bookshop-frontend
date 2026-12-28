@@ -1,0 +1,22 @@
+<div class="container py-5">
+  @if (productService.product.error()) {
+  <h1 class="text-center text-danger">Cannot fetch this product, please try again later</h1>
+  } @else if (productService.product.isLoading()) {
+  <div class="mx-auto my-4" style="width: 300px;">
+    <app-placeholder />
+  </div>
+  } @else if (productService.product.value()) {
+  <h1 class="text-center text-danger mb-4">
+    {{ productService.product.value()!.data!.name }}
+  </h1>
+
+  <app-card [product]="productService.product.value()!.data!">
+    <p category class="badge text-bg-primary position-absolute" style="bottom: 0; left: 10px;">
+      {{ productService.product.value()!.data!.category }}
+    </p>
+    <button button class="btn btn-danger" (click)="router.navigateByUrl('/products')">
+      Back to Products
+    </button>
+  </app-card>
+  }
+</div>
