@@ -16,4 +16,8 @@
       {{ confirmEmailForm().submitting() ? 'Submitting...' : 'Confirm Email' }}
     </button>
   </form>
+
+  <button type="button" class="btn btn-outline-danger w-100 mt-3" [disabled]="resending()" (click)="resendCode()">
+    {{ resending() ? 'Sending...' : 'Send a new code' }}
+  </button>
 </div>
