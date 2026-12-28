@@ -12,3 +12,11 @@ export interface IProductsApiResponse extends IApiResponse<IProduct[]> {
   page?: number;
   limit?: number;
 }
+
+export interface ICategoryStat {
+  _id: string;
+  count: number;
+  avgPrice?: number;
+  minPrice?: number;
+  maxPrice?: number;
+}
