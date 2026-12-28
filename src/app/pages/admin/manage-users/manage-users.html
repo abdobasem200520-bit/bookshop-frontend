@@ -1,3 +1,145 @@
-<div class="container py-5">
-  <h1 class="text-center text-danger mb-4">Manage Users works</h1>
+<div class="manage-users">
+  <header class="page-head">
+    <div>
+      <h1 class="page-title">Manage Users</h1>
+      <p class="page-sub">Everyone with an account on the store.</p>
+    </div>
+    @if (userService.users.value()?.total !== undefined) {
+    <span class="total-pill">{{ userService.users.value()!.total }} {{ userService.users.value()!.total === 1 ? 'user' : 'users' }}</span>
+    }
+  </header>
+
+  <div class="toolbar">
+    <label class="search-box">
+      <i class="bi bi-search"></i>
+      <input
+        type="search"
+        placeholder="Search by name or email"
+        [ngModel]="userService.search()"
+        (ngModelChange)="onSearch($event)"
+        aria-label="Search users"
+      />
+    </label>
+
+    <select
+      class="role-select"
+      [ngModel]="userService.role()"
+      (ngModelChange)="onRole($event)"
+      aria-label="Filter by role"
+    >
+      <option value="">All roles</option>
+      <option value="admin">Admins</option>
+      <option value="user">Users</option>
+    </select>
+  </div>
+
+  @if (errorMessage()) {
+  <div class="alert-line" role="alert">{{ errorMessage() }}</div>
+  }
+
+  @if (userService.users.error()) {
+  <div class="state-card">
+    <p class="mb-2">Could not load the users.</p>
+    <button class="btn-ghost" type="button" (click)="userService.users.reload()">Try again</button>
+  </div>
+  } @else if (userService.users.value()?.data; as users) {
+    @if (users.length === 0) {
+    <div class="state-card">
+      <p class="mb-0">No users match this search.</p>
+    </div>
+    } @else {
+
+    <div class="table-wrap">
+      <table class="users-table">
+        <thead>
+          <tr>
+            <th scope="col">User</th>
+            <th scope="col">Role</th>
+            <th scope="col">Status</th>
+            <th scope="col">Joined</th>
+            <th scope="col" class="col-actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of users; track user._id) {
+          <tr>
+            <td>
+              <div class="who">
+                <span class="avatar">{{ initials(user.name) }}</span>
+                <div class="who-text">
+                  <span class="who-name">{{ user.name }}</span>
+                  <span class="who-email">{{ user.email }}</span>
+                </div>
+              </div>
+            </td>
+            <td><span class="chip" [class.chip-admin]="user.role === 'admin'">{{ user.role }}</span></td>
+            <td>
+              <span class="status" [class.status-on]="user.isConfirmed">
+                <i class="bi" [class.bi-check-circle-fill]="user.isConfirmed" [class.bi-dash-circle]="!user.isConfirmed"></i>
+                {{ user.isConfirmed ? 'Confirmed' : 'Not confirmed' }}
+              </span>
+            </td>
+            <td class="joined">{{ user.createdAt | date: 'd MMM y' }}</td>
+            <td>
+              <div class="row-actions">
+                <button class="btn-ghost" type="button" (click)="changeRole(user)">
+                  {{ user.role === 'admin' ? 'Remove admin' : 'Make admin' }}
+                </button>
+                <button class="btn-danger-ghost" type="button" (click)="deleteUser(user)">Delete</button>
+              </div>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cards-list">
+      @for (user of users; track user._id) {
+      <article class="user-card">
+        <div class="card-top">
+          <span class="avatar">{{ initials(user.name) }}</span>
+          <div class="who-text">
+            <span class="who-name">{{ user.name }}</span>
+            <span class="who-email">{{ user.email }}</span>
+          </div>
+          <span class="chip" [class.chip-admin]="user.role === 'admin'">{{ user.role }}</span>
+        </div>
+        <div class="card-meta">
+          <span class="status" [class.status-on]="user.isConfirmed">
+            <i class="bi" [class.bi-check-circle-fill]="user.isConfirmed" [class.bi-dash-circle]="!user.isConfirmed"></i>
+            {{ user.isConfirmed ? 'Confirmed' : 'Not confirmed' }}
+          </span>
+          <span class="joined">Joined {{ user.createdAt | date: 'd MMM y' }}</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn-ghost" type="button" (click)="changeRole(user)">
+            {{ user.role === 'admin' ? 'Remove admin' : 'Make admin' }}
+          </button>
+          <button class="btn-danger-ghost" type="button" (click)="deleteUser(user)">Delete</button>
+        </div>
+      </article>
+      }
+    </div>
+
+    @if ((userService.users.value()?.total ?? 0) > userService.limit()) {
+    <div class="pager">
+      <ngb-pagination
+        [collectionSize]="userService.users.value()!.total"
+        [page]="userService.page()"
+        [pageSize]="userService.limit()"
+        [maxSize]="5"
+        [boundaryLinks]="false"
+        (pageChange)="userService.page.set($event)"
+      />
+    </div>
+    }
+    }
+  } @else {
+  <div class="skeleton-list">
+    @for (row of [1, 2, 3, 4, 5]; track row) {
+    <div class="skeleton-row"></div>
+    }
+  </div>
+  }
 </div>
