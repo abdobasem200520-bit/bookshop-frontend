@@ -1,13 +1,17 @@
 footer {
   background: #3B2F4A;
-  height: 370px;
-
-
+  padding-bottom: 24px;
 }
 
 .container {
-  padding-top: 120px;
+  padding-top: 48px;
   border-bottom: 1px solid #FFFFFF33;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-top: 80px;
+  }
 }
 
 .navbar-nav {
