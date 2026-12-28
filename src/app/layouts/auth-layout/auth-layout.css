@@ -1,3 +1,11 @@
+:host ::ng-deep app-navbar .navbar {
+  background: #2B2333;
+}
+
+.auth-page {
+  padding: 96px 16px 48px;
+}
+
 .auth-box {
   display: flex;
   width: 75%;
