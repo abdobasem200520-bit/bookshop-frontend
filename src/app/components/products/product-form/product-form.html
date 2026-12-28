@@ -38,9 +38,16 @@
       [formField]="productForm.category"
     >
       <option value="">Choose category</option>
-      <option value="clothes">Clothes</option>
+      <option value="novels">Novels</option>
+      <option value="fantasy">Fantasy</option>
+      <option value="self-development">Self-Development</option>
+      <option value="programming">Programming</option>
+      <option value="books">Books</option>
       <option value="electronics">Electronics</option>
+      <option value="clothes">Clothes</option>
       <option value="sports">Sports</option>
+      <option value="home">Home</option>
+      <option value="toys">Toys</option>
     </select>
     @if (showError(productForm.category)) {
       <small class="text-danger">{{ productForm.category().errors()[0].message }}</small>
