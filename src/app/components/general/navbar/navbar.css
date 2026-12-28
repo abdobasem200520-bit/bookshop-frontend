@@ -22,3 +22,15 @@
     }
   }
 }
+@media (max-width: 991.98px) {
+  .navbar {
+    background: #2B2333;
+  }
+
+  .navbar-collapse.show {
+    background: #2B2333;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+  }
+}
