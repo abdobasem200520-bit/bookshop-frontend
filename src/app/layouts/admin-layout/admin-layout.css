@@ -1,0 +1,9 @@
+.admin-content {
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .admin-content {
+    margin-inline-start: 300px;
+  }
+}
