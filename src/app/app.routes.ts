@@ -54,11 +54,13 @@ export const routes: Routes = [
   {
     path: 'auth',
     component: AuthLayout,
-    canActivate: [homeGuard],
+    // login and signup bounce a signed-in visitor away; the rest of the auth
+    // pages must stay reachable, or a reset link opened while signed in would
+    // never reach the form.
     children: [
       { path: '', redirectTo: 'login', pathMatch: 'full' },
-      { path: 'login', component: Login },
-      { path: 'signup', component: Signup },
+      { path: 'login', component: Login, canActivate: [homeGuard] },
+      { path: 'signup', component: Signup, canActivate: [homeGuard] },
       { path: 'confirm-email', component: ConfirmEmail },
       { path: 'forget-password', component: ForgetPassword },
       { path: 'reset-password/:token', component: ResetPassword },
