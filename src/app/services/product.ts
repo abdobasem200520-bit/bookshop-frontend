@@ -5,6 +5,7 @@ import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment.development';
 import { IApiResponse, IProductsApiResponse } from '../models/api-response';
 import { IProduct } from '../models/product';
+import { ICategoryStat } from '../models/api-response';
 
 @Service()
 export class ProductService {
@@ -38,6 +39,11 @@ export class ProductService {
       limit: this.limit(),
       page: this.page(),
     },
+  }));
+
+  // only the categories that have products, straight from the stats aggregation
+  readonly categories = httpResource<IApiResponse<ICategoryStat[]>>(() => ({
+    url: `${this.apiLink}/products/get-states`,
   }));
 
   readonly product = httpResource<IApiResponse<IProduct>>(() =>
