@@ -13,7 +13,6 @@ ngb-pagination .pagination {
   --bs-pagination-active-border-color: var(--bs-danger);
 }
 .page-banner {
-  background-image: url('/backgroundpage.png');
   background-size: cover;
   background-position: center;
 }
