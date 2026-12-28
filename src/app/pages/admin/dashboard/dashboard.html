@@ -1,3 +1,140 @@
-<div class="container py-5">
-  <h1 class="text-center text-danger mb-4">Dashboard works</h1>
+<div class="dashboard">
+  <header class="dash-head">
+    <div>
+      <h1 class="dash-title">Dashboard</h1>
+      <p class="dash-sub">Live numbers from the store database.</p>
+    </div>
+    <button class="dash-refresh" type="button" (click)="reload()" [disabled]="stats.dashboard.isLoading()">
+      <i class="bi bi-arrow-clockwise"></i>
+      <span>Refresh</span>
+    </button>
+  </header>
+
+  @if (stats.dashboard.error()) {
+  <div class="dash-error">
+    <p class="mb-2">Could not load the dashboard.</p>
+    <button class="btn btn-sm btn-outline-danger" type="button" (click)="reload()">Try again</button>
+  </div>
+  } @else if (stats.dashboard.value()?.data; as data) {
+
+  <div class="row g-3 mb-3">
+    <div class="col-6 col-lg-3">
+      <div class="stat-card">
+        <i class="bi bi-journal-bookmark stat-icon"></i>
+        <p class="stat-label">Products</p>
+        <p class="stat-value">{{ data.products.total }}</p>
+        <p class="stat-note">{{ data.products.categoriesInUse }} categories in use</p>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="stat-card">
+        <i class="bi bi-tags stat-icon"></i>
+        <p class="stat-label">Categories</p>
+        <p class="stat-value">{{ data.products.categoriesInUse }}</p>
+        <p class="stat-note">with at least one product</p>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="stat-card">
+        <i class="bi bi-cash-coin stat-icon"></i>
+        <p class="stat-label">Average price</p>
+        <p class="stat-value">{{ data.products.avgPrice | currency: 'EGP' : 'code' : '1.0-0' }}</p>
+        <p class="stat-note">
+          from {{ data.products.minPrice | currency: 'EGP' : 'code' : '1.0-0' }} to
+          {{ data.products.maxPrice | currency: 'EGP' : 'code' : '1.0-0' }}
+        </p>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="stat-card">
+        <i class="bi bi-people stat-icon"></i>
+        <p class="stat-label">Users</p>
+        <p class="stat-value">{{ data.users.total }}</p>
+        <p class="stat-note">{{ data.users.confirmed }} confirmed · {{ data.users.admins }} admin</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-xl-7">
+      <section class="panel h-100">
+        <h2 class="panel-title">Products per category</h2>
+        @if (data.products.categories.length) {
+        <ul class="cat-list list-unstyled mb-0">
+          @for (row of data.products.categories; track row.category) {
+          <li class="cat-row">
+            <div class="cat-top">
+              <span class="cat-name">{{ label(row.category) }}</span>
+              <span class="cat-meta">
+                {{ row.count }} {{ row.count === 1 ? 'product' : 'products' }}
+                <small>{{ share(row.count, data.products.total) }}%</small>
+              </span>
+            </div>
+            <div class="cat-track">
+              <span class="cat-fill" [style.width.%]="share(row.count, data.products.total)"></span>
+            </div>
+            <p class="cat-avg">avg {{ row.avgPrice | currency: 'EGP' : 'code' : '1.0-0' }}</p>
+          </li>
+          }
+        </ul>
+        } @else {
+        <p class="dash-empty mb-0">No products yet.</p>
+        }
+      </section>
+    </div>
+
+    <div class="col-12 col-xl-5">
+      <section class="panel h-100">
+        <h2 class="panel-title">Newest users</h2>
+        @if (data.users.latest.length) {
+        <ul class="user-list list-unstyled mb-0">
+          @for (user of data.users.latest; track user._id) {
+          <li class="user-item">
+            <span class="avatar">{{ initials(user.name) }}</span>
+            <div class="user-body">
+              <p class="user-name">{{ user.name }}</p>
+              <p class="user-email">{{ user.email }}</p>
+            </div>
+            <span class="chip" [class.chip-admin]="user.role === 'admin'">{{ user.role }}</span>
+          </li>
+          }
+        </ul>
+        } @else {
+        <p class="dash-empty mb-0">No users yet.</p>
+        }
+      </section>
+    </div>
+
+    <div class="col-12">
+      <section class="panel">
+        <h2 class="panel-title">Recently added products</h2>
+        @if (data.products.latest.length) {
+        <ul class="recent-list list-unstyled mb-0">
+          @for (product of data.products.latest; track product._id) {
+          <li class="recent-item">
+            <img class="recent-thumb" [src]="imageUrl(product)" alt="" />
+            <div class="recent-body">
+              <p class="recent-name">{{ product.name }}</p>
+              <span class="chip">{{ label(product.category) }}</span>
+            </div>
+            <span class="recent-price">{{ product.price | currency: 'EGP' : 'code' : '1.0-0' }}</span>
+          </li>
+          }
+        </ul>
+        } @else {
+        <p class="dash-empty mb-0">No products yet.</p>
+        }
+      </section>
+    </div>
+  </div>
+
+  } @else {
+  <div class="row g-3">
+    @for (row of [1, 2, 3, 4]; track row) {
+    <div class="col-6 col-lg-3">
+      <div class="stat-card skeleton"></div>
+    </div>
+    }
+  </div>
+  }
 </div>
