@@ -57,7 +57,9 @@ export class ResetPassword implements OnInit {
 
     try {
       await this.authService.resetPassword({ password: formState.value().password });
-      toast.success('Password reset successfully');
+      toast.success('Password reset successfully, please login with your new password');
+      // the old session cannot work any more: the API bumps tokenVersion on reset
+      this.authService.logout();
       this.router.navigateByUrl('/auth/login');
     } catch (error: any) {
       toast.error(error?.error?.message ?? 'Cannot reset the password');
