@@ -25,6 +25,12 @@ export class AuthService {
     );
   }
 
+  async resendOtp(data: Pick<IUser, 'email'>) {
+    return await firstValueFrom(
+      this.http.post<IApiResponse<null>>(`${this.apiLink}/auth/resend-otp`, data),
+    );
+  }
+
   async confirmEmail(data: Pick<IUser, 'email' | 'confirmOTP'>) {
     // the API expects { email, code }
     return await firstValueFrom(
