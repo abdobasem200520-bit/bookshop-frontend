@@ -1,17 +1,15 @@
-<div class="container-fluid">
-
-</div>
+<div class="container-fluid" style="background-image: url('backgroundpage.png')"></div>
 
 <div class="container py-5">
 
 
   <app-search />
 
-  <div class="row my-4">
-    <div class="col-6">
+  <div class="row g-3 my-4">
+    <div class="col-12 col-sm-6">
       <app-filter />
     </div>
-    <div class="col-6">
+    <div class="col-12 col-sm-6">
       <app-sort />
     </div>
   </div>
@@ -41,4 +39,4 @@
 
   <app-pagination [total]="productService.products.value()!.total" />
   }
-</div>
+  </div>
