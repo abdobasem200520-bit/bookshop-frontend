@@ -1,25 +1,36 @@
 .container-fluid {
-  background-image: url('/backgroundpage.png');
   background-size: cover;
   background-position: center;
   min-height: 100vh;
 }
 
+@media (max-width: 767.98px) {
+  .container-fluid {
+    min-height: 45vh;
+  }
+}
+
 .contcart {
-  
-  padding:  120px;
+  padding: 120px 0.75rem;
 
-  .carts {
-    .cart {
-      width: 20%;
-      height: 167px;
-      padding: 16px;
-      overflow: hidden;
+  .cart {
+    height: 100%;
+    padding: 16px;
+    overflow: hidden;
 
-      h3 {
-        font-size: 21px;
-      }
+    img {
+      max-width: 100%;
+      height: auto;
     }
 
+    h3 {
+      font-size: 21px;
+    }
+  }
+}
+
+@media (max-width: 991.98px) {
+  .contcart {
+    padding: 48px 0.75rem;
   }
 }
