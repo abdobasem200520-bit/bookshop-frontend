@@ -1,22 +1,32 @@
-<div class="container py-5">
+<div class="container-fluid page-banner banner-small" style="background-image: url('backgroundpage.png')"></div>
+
+<div class="container product-page">
   @if (productService.product.error()) {
-  <h1 class="text-center text-danger">Cannot fetch this product, please try again later</h1>
+  <h1 class="text-center text-danger">Cannot fetch this book, please try again later</h1>
   } @else if (productService.product.isLoading()) {
   <div class="mx-auto my-4" style="width: 300px;">
     <app-placeholder />
   </div>
-  } @else if (productService.product.value()) {
-  <h1 class="text-center text-danger mb-4">
-    {{ productService.product.value()!.data!.name }}
-  </h1>
+  } @else if (productService.product.value()?.data; as product) {
+  <a class="back-link" routerLink="/products">
+    <i class="bi bi-arrow-left"></i>
+    <span>All books</span>
+  </a>
 
-  <app-card [product]="productService.product.value()!.data!">
-    <p category class="badge text-bg-primary position-absolute" style="bottom: 0; left: 10px;">
-      {{ productService.product.value()!.data!.category }}
-    </p>
-    <button button class="btn btn-danger" (click)="router.navigateByUrl('/products')">
-      Back to Products
-    </button>
-  </app-card>
+  <div class="row g-4 align-items-start">
+    <div class="col-12 col-lg-5">
+      <img class="product-cover" [src]="imageUrl()" [alt]="product.name" />
+    </div>
+
+    <div class="col-12 col-lg-7">
+      <span class="product-chip">{{ label(product.category) }}</span>
+      <h1 class="product-title">{{ product.name }}</h1>
+      <p class="product-price">{{ product.price | currency: 'EGP' : 'code' : '1.0-0' }}</p>
+      <p class="product-desc">{{ product.description }}</p>
+      <button class="btn btn-danger" type="button" (click)="router.navigateByUrl('/products')">
+        Back to Products
+      </button>
+    </div>
+  </div>
   }
 </div>
