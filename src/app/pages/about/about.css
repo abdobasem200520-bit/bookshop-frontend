@@ -1,46 +1,66 @@
 .container-fluid {
-  background-image: url('/backgroundpage.png');
   background-size: cover;
   background-position: center;
   min-height: 100vh;
 }
 
 
+.about-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 24px;
+  color: #fff;
+  text-align: center;
+}
+
 .container {
-  margin: 120px;
+  padding: 48px 12px;
 
   .cart {
     div {
-      width: 30%;
+      height: 100%;
       border-radius: 12px;
-
       padding: 24px;
       background-color: #22222233;
 
       p {
-        margin: 24px;
+        margin: 24px 0;
       }
 
       span {
         color: #D9176C;
       }
-
     }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .about-hero {
+    min-height: 60vh;
+  }
+
+  .container {
+    padding: 32px 12px;
   }
 }
 
 
 .container {
-  .carts {
-    .cart {
-      width: 20%;
-      height: 167px;
-      padding: 16px;
-      overflow: hidden;
-      h3{
-        font-size: 21px;
-      }
+  .cart {
+    height: 100%;
+    padding: 16px;
+    overflow: hidden;
+
+    img {
+      max-width: 100%;
+      height: auto;
     }
 
+    h3 {
+      font-size: 21px;
+    }
   }
 }
