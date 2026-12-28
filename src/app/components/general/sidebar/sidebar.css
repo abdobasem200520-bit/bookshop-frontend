@@ -1,3 +1,7 @@
+.sidebar {
+  width: 100%;
+}
+
 .sidebar-link {
   border-radius: 0.5rem;
   transition: background-color 0.2s ease-in-out;
@@ -5,4 +9,15 @@
 
 .sidebar-link:hover {
   background-color: #EAA451;
+}
+
+@media (min-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 100vh;
+    overflow-y: auto;
+  }
 }
