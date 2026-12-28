@@ -1,12 +1,9 @@
-<div
-  class="bg-dark text-light p-3 position-fixed top-0 start-0 vh-100"
-  style="width: 300px; overflow-y: auto;"
->
-  <h2 class="text-danger text-center my-4"> Dashboard</h2>
-  <ul class="list-unstyled d-flex flex-column gap-3 mt-4">
+<div class="sidebar bg-dark text-light p-2 p-md-3">
+  <h2 class="text-danger text-center my-3 d-none d-md-block">Dashboard</h2>
+  <ul class="list-unstyled d-flex flex-row flex-md-column flex-wrap gap-2 gap-md-3 mt-2 mt-md-4 mb-0">
     <li>
       <a
-        class="sidebar-link d-flex align-items-center gap-3 text-decoration-none text-light p-3"
+        class="sidebar-link d-flex align-items-center gap-2 text-decoration-none text-light p-2 p-md-3"
         routerLink="/admin/dashboard"
         routerLinkActive="fw-bold"
         [routerLinkActiveOptions]="{ exact: true }"
@@ -17,7 +14,7 @@
     </li>
     <li>
       <a
-        class="sidebar-link d-flex align-items-center gap-3 text-decoration-none text-light p-3"
+        class="sidebar-link d-flex align-items-center gap-2 text-decoration-none text-light p-2 p-md-3"
         routerLink="/admin/products"
         routerLinkActive="fw-bold"
         [routerLinkActiveOptions]="{ exact: true }"
@@ -28,7 +25,7 @@
     </li>
     <li>
       <a
-        class="sidebar-link d-flex align-items-center gap-3 text-decoration-none text-light p-3"
+        class="sidebar-link d-flex align-items-center gap-2 text-decoration-none text-light p-2 p-md-3"
         routerLink="/admin/users"
         routerLinkActive="fw-bold"
         [routerLinkActiveOptions]="{ exact: true }"
