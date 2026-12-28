@@ -10,6 +10,25 @@
   }
 }
 
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 96px 1rem 1rem;
+}
+
+.hero-title {
+  margin: 0;
+  max-width: 90%;
+  color: #ffffff;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65), 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
 .contcart {
   padding: 120px 0.75rem;
 
