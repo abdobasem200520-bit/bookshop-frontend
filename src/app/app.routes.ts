@@ -32,11 +32,11 @@ export const routes: Routes = [
     component: MainLayout,
     children: [
       { path: '', redirectTo: 'home', pathMatch: 'full' },
-      { path: 'home', component: Home },
-      { path: 'about', component: About },
-      { path: 'products', component: Products },
-      { path: 'products/:id', component: ProductDetails, canActivate: [authGuard] },
-      { path: 'me', component: Profile, canActivate: [authGuard] },
+      { path: 'home', component: Home, title: 'Home | Bookshop | Abdelrahman Basem' },
+      { path: 'about', component: About, title: 'About | Bookshop | Abdelrahman Basem' },
+      { path: 'products', component: Products, title: 'Books | Bookshop | Abdelrahman Basem' },
+      { path: 'products/:id', component: ProductDetails, canActivate: [authGuard], title: 'Book details | Bookshop | Abdelrahman Basem' },
+      { path: 'me', component: Profile, canActivate: [authGuard], title: 'My profile | Bookshop | Abdelrahman Basem' },
     ],
   },
   {
@@ -46,9 +46,9 @@ export const routes: Routes = [
     data: { role: 'admin' },
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-      { path: 'dashboard', component: Dashboard },
-      { path: 'products', component: ManageProducts },
-      { path: 'users', component: ManageUsers },
+      { path: 'dashboard', component: Dashboard, title: 'Dashboard | Bookshop admin | Abdelrahman Basem' },
+      { path: 'products', component: ManageProducts, title: 'Manage books | Bookshop admin | Abdelrahman Basem' },
+      { path: 'users', component: ManageUsers, title: 'Manage users | Bookshop admin | Abdelrahman Basem' },
     ],
   },
   {
@@ -59,12 +59,12 @@ export const routes: Routes = [
     // never reach the form.
     children: [
       { path: '', redirectTo: 'login', pathMatch: 'full' },
-      { path: 'login', component: Login, canActivate: [homeGuard] },
-      { path: 'signup', component: Signup, canActivate: [homeGuard] },
-      { path: 'confirm-email', component: ConfirmEmail },
-      { path: 'forget-password', component: ForgetPassword },
-      { path: 'reset-password/:token', component: ResetPassword },
+      { path: 'login', component: Login, canActivate: [homeGuard], title: 'Log in | Bookshop | Abdelrahman Basem' },
+      { path: 'signup', component: Signup, canActivate: [homeGuard], title: 'Create account | Bookshop | Abdelrahman Basem' },
+      { path: 'confirm-email', component: ConfirmEmail, title: 'Confirm email | Bookshop | Abdelrahman Basem' },
+      { path: 'forget-password', component: ForgetPassword, title: 'Forgot password | Bookshop | Abdelrahman Basem' },
+      { path: 'reset-password/:token', component: ResetPassword, title: 'Reset password | Bookshop | Abdelrahman Basem' },
     ],
   },
-  { path: '**', component: Error },
+  { path: '**', component: Error, title: 'Page not found | Bookshop | Abdelrahman Basem' },
 ];
