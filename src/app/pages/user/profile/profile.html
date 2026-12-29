@@ -1,3 +1,4 @@
+
 <div class="container-fluid" style="background-image: url('backgroundpage.png')"></div>
 
 
@@ -13,33 +14,5 @@
         <p class="card-text mb-0">Role: {{ user()!.role }}</p>
       </div>
     </div>
-  }
-
-  <h2 class="h4 text-center mt-5 mb-3">My orders</h2>
-
-  @if (loadingOrders()) {
-  <p class="text-center text-muted">Loading your orders...</p>
-  } @else if (orders().length === 0) {
-  <p class="text-center text-muted">You have not ordered anything yet. <a routerLink="/products">Browse the books</a>.</p>
-  } @else {
-  <div class="mx-auto" style="max-width: 720px;">
-    @for (order of orders(); track order._id) {
-    <div class="card mb-3">
-      <div class="card-body">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <strong>#{{ orderNumber(order) }}</strong>
-          <span class="badge text-bg-secondary">{{ order.status }}</span>
-        </div>
-        <p class="text-muted mb-2">{{ order.createdAt | date: 'medium' }}</p>
-        <ul class="list-unstyled mb-2">
-          @for (line of order.items; track line.name) {
-          <li>{{ line.quantity }} x {{ line.name }} - {{ line.price | currency: 'EGP' : 'code' : '1.0-0' }}</li>
-          }
-        </ul>
-        <p class="mb-0">Total: <strong>{{ order.total | currency: 'EGP' : 'code' : '1.0-0' }}</strong></p>
-      </div>
-    </div>
-    }
-  </div>
   }
 </div>
