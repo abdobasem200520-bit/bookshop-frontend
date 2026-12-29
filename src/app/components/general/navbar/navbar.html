@@ -26,6 +26,14 @@
           <a class="nav-link" routerLink="/me" routerLinkActive="fw-bold active"
             [routerLinkActiveOptions]="{ exact: true }">Profile</a>
         </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/cart" routerLinkActive="fw-bold active"
+            [routerLinkActiveOptions]="{ exact: true }">Cart
+            @if (cartService.count() > 0) {
+            <span class="badge text-bg-danger ms-1">{{ cartService.count() }}</span>
+            }
+          </a>
+        </li>
 
         @if (isAdmin()) {
         <li class="nav-item">
