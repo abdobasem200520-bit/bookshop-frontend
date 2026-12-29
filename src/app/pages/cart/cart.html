@@ -1,0 +1,81 @@
+<div class="container py-5">
+  @if (placed(); as order) {
+  <div class="card mx-auto text-center cart-done" style="max-width: 560px;">
+    <div class="card-body py-5">
+      <h1 class="text-danger mb-3">Thank you</h1>
+      <p class="mb-1">Your order <strong>#{{ orderNumber(order) }}</strong> is placed.</p>
+      <p class="text-muted">We will call you on {{ order.shipping.phone }} to confirm the delivery.</p>
+      <p class="cart-total mb-4">{{ order.total | currency: 'EGP' : 'code' : '1.0-0' }}</p>
+      <a class="btn btn-danger" routerLink="/products">Keep browsing</a>
+      <a class="btn btn-outline-danger ms-2" routerLink="/me">My orders</a>
+    </div>
+  </div>
+  } @else if (cartService.lines().length === 0) {
+  <div class="text-center py-5">
+    <h1 class="text-danger mb-3">Your cart is empty</h1>
+    <p class="text-muted mb-4">Pick a book and it will show up here.</p>
+    <a class="btn btn-danger" routerLink="/products">Browse the books</a>
+  </div>
+  } @else {
+  <h1 class="text-danger mb-4">Your cart</h1>
+
+  <div class="row g-4">
+    <div class="col-12 col-lg-7">
+      @for (line of cartService.lines(); track line.product) {
+      <div class="cart-line">
+        @if (line.image) {
+        <img class="cart-thumb" [src]="line.image" [alt]="line.name" />
+        }
+        <div class="flex-grow-1">
+          <p class="cart-name mb-1">{{ line.name }}</p>
+          <p class="text-muted mb-0">{{ line.price | currency: 'EGP' : 'code' : '1.0-0' }}</p>
+        </div>
+        <div class="cart-qty">
+          <button type="button" class="btn btn-sm btn-outline-secondary" (click)="cartService.setQuantity(line.product, line.quantity - 1)">-</button>
+          <span class="px-2">{{ line.quantity }}</span>
+          <button type="button" class="btn btn-sm btn-outline-secondary" (click)="cartService.setQuantity(line.product, line.quantity + 1)">+</button>
+        </div>
+        <button type="button" class="btn btn-sm btn-link text-danger" (click)="cartService.remove(line.product)">Remove</button>
+      </div>
+      }
+    </div>
+
+    <div class="col-12 col-lg-5">
+      <div class="card">
+        <div class="card-body">
+          <h2 class="h5 mb-3">Delivery details</h2>
+
+          <div class="mb-3">
+            <label class="form-label" for="fullName">Full name</label>
+            <input id="fullName" class="form-control" type="text" [value]="shipping().fullName" (input)="setField('fullName', $event)" />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="phone">Phone</label>
+            <input id="phone" class="form-control" type="tel" [value]="shipping().phone" (input)="setField('phone', $event)" />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="address">Address</label>
+            <textarea id="address" class="form-control" rows="3" [value]="shipping().address" (input)="setField('address', $event)"></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="notes">Notes (optional)</label>
+            <textarea id="notes" class="form-control" rows="2" [value]="shipping().notes ?? ''" (input)="setField('notes', $event)"></textarea>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span>Total</span>
+            <span class="cart-total">{{ cartService.total() | currency: 'EGP' : 'code' : '1.0-0' }}</span>
+          </div>
+
+          <button class="btn btn-danger w-100" type="button" [disabled]="placing()" (click)="placeOrder()">
+            {{ placing() ? 'Placing the order...' : 'Place the order' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+</div>
