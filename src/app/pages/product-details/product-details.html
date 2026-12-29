@@ -23,7 +23,8 @@
       <h1 class="product-title">{{ product.name }}</h1>
       <p class="product-price">{{ product.price | currency: 'EGP' : 'code' : '1.0-0' }}</p>
       <p class="product-desc">{{ product.description }}</p>
-      <button class="btn btn-danger" type="button" (click)="router.navigateByUrl('/products')">
+      <button class="btn btn-danger" type="button" (click)="buyNow()">Buy now</button>
+      <button class="btn btn-outline-danger ms-2" type="button" (click)="router.navigateByUrl('/products')">
         Back to Products
       </button>
     </div>
