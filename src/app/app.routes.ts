@@ -9,7 +9,6 @@ import { About } from './pages/about/about';
 import { Products } from './pages/products/products';
 import { ProductDetails } from './pages/product-details/product-details';
 import { Profile } from './pages/user/profile/profile';
-import { Cart } from './pages/cart/cart';
 
 import { Dashboard } from './pages/admin/dashboard/dashboard';
 import { ManageProducts } from './pages/admin/manage-products/manage-products';
@@ -38,7 +37,6 @@ export const routes: Routes = [
       { path: 'products', component: Products, title: 'Books | Bookshop | Abdelrahman Basem' },
       { path: 'products/:id', component: ProductDetails, canActivate: [authGuard], title: 'Book details | Bookshop | Abdelrahman Basem' },
       { path: 'me', component: Profile, canActivate: [authGuard], title: 'My profile | Bookshop | Abdelrahman Basem' },
-      { path: 'cart', component: Cart, canActivate: [authGuard], title: 'Your cart | Bookshop | Abdelrahman Basem' },
     ],
   },
   {
