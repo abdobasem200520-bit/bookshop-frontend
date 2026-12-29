@@ -2,7 +2,6 @@ import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { AuthService } from '../../../services/auth';
-import { CartService } from '../../../services/cart';
 
 @Component({
   imports: [RouterLink, RouterLinkActive],
@@ -12,7 +11,6 @@ import { CartService } from '../../../services/cart';
 })
 export class Navbar {
   readonly authService = inject(AuthService);
-  readonly cartService = inject(CartService);
   private readonly router = inject(Router);
   readonly isMenuOpen = signal(false);
 
